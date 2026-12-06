@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Choosing your focus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one quiet column, sage paper, hairline rules between sections */
+:root{
+  --paper:#EFF1EA; --paper-2:#E5E9DF; --ink:#1C231F; --ink-soft:#4C5750;
+  --line:#C9CDC0; --teal:#2F5D57; --teal-deep:#1F413C; --brass:#8A6A2F;
+  --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#161B18; --paper-2:#1E2521; --ink:#E4E8E1; --ink-soft:#A7B1AA;
+  --line:#35403A; --teal:#8FC0B7; --teal-deep:#A9D3CB; --brass:#D2B074; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#161B18; --paper-2:#1E2521; --ink:#E4E8E1; --ink-soft:#A7B1AA;
+  --line:#35403A; --teal:#8FC0B7; --teal-deep:#A9D3CB; --brass:#D2B074; color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;
+  padding-left:max(32px, env(safe-area-inset-left, 0px));
+  padding-right:max(32px, env(safe-area-inset-right, 0px))}
+a{color:var(--teal-deep);text-underline-offset:3px}
+a:hover{color:var(--brass)}
+a:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+h1,h2,h3{text-wrap:balance}
+footer{border-top:1px solid var(--line);padding-block:36px 64px;font-size:14px;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:720px){ .wrap{
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px))} }
+
+.top{padding-block:28px 0}
+.back{font-size:14px;text-decoration:none;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px}
+.back:hover{color:var(--brass);border-color:var(--brass)}
+.doc{max-width:680px;padding-block:56px 72px}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px}
+.doc h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 14px}
+.doc .sub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--teal-deep);margin:0 0 32px}
+.doc h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:48px 0 14px;
+  padding-top:28px;border-top:1px solid var(--line)}
+.doc h3{font-size:16px;font-weight:500;color:var(--teal-deep);margin:28px 0 8px}
+.doc p{margin:0 0 16px}
+.doc ul{margin:0 0 18px;padding-left:1.2em}
+.doc li{margin:0 0 6px}
+.doc li::marker{color:var(--teal)}
+.doc strong{font-weight:500}
+.note{background:var(--paper-2);border-left:3px solid var(--teal);padding:20px 22px;margin:24px 0;border-radius:0 4px 4px 0}
+.note > :last-child{margin-bottom:0}
+.note .label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.fine{font-size:14px;color:var(--ink-soft)}
+.table-scroll{overflow-x:auto;margin:8px 0 24px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;color:var(--teal-deep);font-size:14px}
+tbody th{font-weight:500}
+.grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 24px}
+.grades div{border:1px solid var(--line);border-radius:4px;padding:10px 8px;text-align:center;font-size:13px;color:var(--ink-soft)}
+.grades b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink)}
+.lens{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.lens h3{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);margin:0 0 2px}
+.lens .tag{color:var(--ink-soft);font-style:italic;font-family:var(--serif);font-size:17px;margin:0 0 14px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pc > *{min-width:0}
+.pc h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin:0 0 8px}
+@media (max-width:640px){ .pc{grid-template-columns:1fr;gap:4px} .grades{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a class="back" href="index.html">&larr; Mr Abhijeet Yadav, Consultant Ophthalmologist</a></nav>
+  <article class="doc">
+    <p class="kicker">Patient leaflet &middot; NHS cataract surgery</p>
+
+    <h1>Choosing your focus</h1>
+    <p class="sub">Monofocal lens cataract surgery on the NHS</p>
+
+    <h2>About this leaflet</h2>
+    <p>With an NHS cataract operation, you choose one distance to see clearly without glasses. This leaflet explains your choices so you can discuss them with your eye team.</p>
+    <p>During surgery, your cloudy natural lens is replaced with a clear artificial lens. On the NHS this is a <strong>monofocal</strong> lens. It focuses sharply at one distance only: far away, or up close, but not both.</p>
+    <p>Most people will still need glasses for some tasks after surgery. Choosing your focus is about deciding <strong>which</strong> tasks you want to do without them.</p>
+
+    <h2>Option 1: Clear distance vision</h2>
+    <p>This is the most common choice. Both eyes are set to see clearly far away.</p>
+    <h3>You are likely to manage without glasses for:</h3>
+    <ul><li>Driving (if you meet the legal standard)</li><li>Watching television</li><li>Walking, sport and recognising faces across a room</li></ul>
+    <h3>You will need glasses for:</h3>
+    <ul><li>Reading, phones and close work</li><li>Often computer screens too</li></ul>
+    <p>Your optician can advise on the right strength.</p>
+    <p><strong>This option may suit you if</strong> you value being free of glasses outdoors and when driving, and don't mind putting glasses on to read.</p>
+
+    <h2>Option 2: Clear near vision</h2>
+    <p>Both eyes are set to see clearly up close. This leaves you deliberately short-sighted.</p>
+    <h3>You are likely to manage without glasses for:</h3>
+    <ul><li>Reading, sewing and close hobbies. Please tell us if you perform specific close-up tasks.</li><li>Using a phone or tablet</li></ul>
+    <h3>You will need glasses for:</h3>
+    <ul><li>Driving</li><li>Television and seeing things across a room</li></ul>
+    <p><strong>This option may suit you if</strong> you have been short-sighted all your life and are used to reading without glasses. Many people in this group find a switch to distance focus feels strange.</p>
+    <div class="note"><p>Tell us if you have always or often taken your glasses off to read, or if you can read close up without glasses now and again.</p></div>
+
+    <h2>Option 3: Monovision (blended vision)</h2>
+    <p>One eye is set for distance and the other for nearer tasks. Your brain learns to use whichever eye is in focus.</p>
+    <p>Usually your stronger (dominant) eye is set for distance. The other eye is set slightly short-sighted, often for arm's length, such as a computer or phone.</p>
+    <h3>Possible benefits:</h3>
+    <ul><li>Less need for glasses for everyday tasks</li><li>Useful range from distance to middle distance</li></ul>
+    <h3>Possible drawbacks:</h3>
+    <ul><li>Distance vision is a little less sharp, as only one eye is fully clear</li><li>Depth perception may be slightly reduced</li><li>Some people find it uncomfortable and need glasses anyway</li><li>Small print and long reading spells may still need glasses</li><li>Night driving may feel less clear</li></ul>
+    <p><strong>This option may suit you if</strong> you have natural monovision ("one eye long, one eye short") or have used monovision contact lenses before. It is not suitable for everyone, for example if you have a squint or problems with one eye.</p>
+
+    <h2>Comparing the options</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>Distance focus</th><th>Near focus</th><th>Monovision</th></tr></thead>
+      <tbody>
+        <tr><th>Driving and TV</th><td>Usually no glasses</td><td>Glasses needed</td><td>Usually no glasses</td></tr>
+        <tr><th>Computer screen</th><td>Often glasses</td><td>Often glasses</td><td>Often no glasses</td></tr>
+        <tr><th>Reading and phone</th><td>Glasses needed</td><td>Usually no glasses</td><td>Glasses for small print</td></tr>
+        <tr><th>Best suited to</th><td>Most people</td><td>Lifelong short sight</td><td>If you have had or tried it before</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Other things that affect your result</h2>
+    <p><strong>Astigmatism.</strong> This means the front of your eye is shaped more like a rugby ball than a football. A standard lens does not correct it. You may still need glasses for clear vision at all distances. Astigmatism is usually corrected with glasses after surgery. Special (toric) lenses that correct it are only available at a few specialist NHS centres.</p>
+    <p><strong>Previous laser eye surgery.</strong> Lens strength is harder to calculate accurately after laser surgery. Please tell us if you have had it, and bring any records you have.</p>
+
+    <h2>What the NHS provides</h2>
+    <p>The NHS provides a high-quality monofocal lens, chosen to suit your eye. Toric lenses for astigmatism are only available on the NHS at a limited number of specialist NHS centres.</p>
+    <p><strong>The NHS does not provide</strong> multifocal, trifocal or extended-depth-of-focus lenses. These aim to reduce the need for glasses at more than one distance. If you want one of these lenses, your whole treatment would need to be private. You cannot pay extra for a different lens as part of NHS surgery. Toric lenses are also quite often accessed via private cataract surgery, but it is worth checking with your local NHS eye clinic if they offer these (via the NHS).</p>
+
+    <h2>When the result doesn't match the plan</h2>
+    <p>Even with careful measurements, the final focus of your eye cannot be guaranteed. Your eye may end up more short-sighted or long-sighted than planned. This is called a <strong>refractive surprise</strong>. It is a known limitation of cataract surgery and does not usually mean anything went wrong.</p>
+    <p><strong>How well do people see afterwards?</strong> Between January and November 2025, about 98 in 100 eyes operated on by a surgeon reached a vision level of 6/12 or better with corrective glasses. 6/12 is roughly the standard of sight needed to drive.</p>
+    <p><strong>How often does the focus miss its target?</strong> Focus is measured in units called dioptres. Over the same period, about 89 in 100 eyes with no other eye conditions ended up within 1 dioptre of their planned focus. The UK standard is at least 85 in 100.</p>
+    <p>This means about 1 in 9 eyes ended up more than 1 dioptre away from the plan. Results vary from month to month.</p>
+    <div class="note">
+      <p class="label">What this means for you</p>
+      <p>Even a miss of less than 1 dioptre can slightly blur vision at your chosen distance. So even if you choose distance focus, you may want glasses for the sharpest vision when driving or watching TV. <strong>This might be the case even if you didn't need glasses before surgery to drive or watch TV.</strong> If you choose near focus, you may still need glasses for small print close up. <strong>This might be the case even if you didn't need glasses before surgery for small print close up.</strong></p>
+    </div>
+    <p><strong>Larger surprises are less common.</strong> They are usually managed with glasses or contact lenses. Occasionally a further operation may be considered, such as exchanging the lens or adding a second one. These carry their own risks, and your surgeon will discuss them with you.</p>
+    <p><strong>Please expect to need glasses for some tasks.</strong> The aim of surgery is to treat your cataract and improve your sight. No lens can guarantee you will be free of glasses.</p>
+    <p class="fine">Figures: Mr Yadav's personal audit, January to November 2025. UK standard: Royal College of Ophthalmologists, based on <a href="https://pubmed.ncbi.nlm.nih.gov/17721503/" target="_blank" rel="noopener">Gale et al, Eye 2009</a>.</p>
+
+    <h2>Before your appointment</h2>
+    <p>Thinking about these questions will help you and your surgeon choose together:</p>
+    <ul>
+      <li>Which activities matter most to me without glasses: driving, screens, or reading?</li>
+      <li>Have I always been short-sighted, long-sighted, or neither?</li>
+      <li>Do I take my glasses off to read?</li>
+      <li>Have I ever worn contact lenses with one eye for distance and one for near?</li>
+      <li>Have I naturally had one eye long, one eye short?</li>
+      <li>Have I had laser eye surgery?</li>
+      <li>Would I be comfortable wearing glasses for some tasks, including at my chosen distance if the result is not exactly as planned?</li>
+    </ul>
+    <p>Please bring your current glasses and any recent optician prescription to your appointment.</p>
+
+    <h2>Some other things to be aware of</h2>
+    <p><strong>Dry eyes</strong> can worsen after cataract surgery, and this can affect your vision, particularly with some lenses more than others.</p>
+    <p><strong>Floaters</strong> can increase after cataract surgery, and cataract surgery can bring forward an event known as <a href="https://moorfields.nhs.uk/mediaLocal/sofnum0w/flashes-and-floaters.pdf" target="_blank" rel="noopener">posterior vitreous detachment</a>, which is a normal part of ageing. This is more likely if you are short-sighted and/or if you have cataract surgery at a younger age. If you experience new floaters, flashing lights, or any new reduction in your peripheral visual field, you must let the cataract surgery team know straight away.</p>
+    <p><a href="https://freedom-vision.co.uk/treatments/yag-laser-capsulotomy" target="_blank" rel="noopener"><strong>Posterior capsule opacification</strong></a> is not uncommon and can be easily treated.</p>
+
+    <h2>Confirming your consent</h2>
+    <p>At your first appointment with us, we will explain the benefits and risks of cataract surgery. These include your choice of focus and the chance that the result may not match the plan, as well as complications with surgery including a very rare risk of irreversible blindness. The surgical risks are set out in the consent form you sign.</p>
+    <div class="note"><p><strong>On the day of surgery, your surgeon will ask you to confirm that you understand the benefits and risks of surgery. Your surgery will only go ahead if you answer yes.</strong></p></div>
+    <p>You can ask questions or change your mind at any time before your operation. You are welcome to ask questions on the day of surgery. But if your surgeon feels you do not sufficiently understand the benefits and risks to make an informed decision about surgery, they may decide to postpone surgery to give you more time to consider it. Understanding the benefits and risks to be able to consent to surgery is an ethical and legal requirement.</p>
+
+  </article>
+  <footer>Patient information from Mr Abhijeet Yadav, Consultant Ophthalmologist. <a href="index.html">Back to the main page</a>.</footer>
+</div>
+</body>
+</html>

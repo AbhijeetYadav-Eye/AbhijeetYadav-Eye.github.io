@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Understanding IIH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one quiet column, sage paper, hairline rules between sections */
+:root{
+  --paper:#EFF1EA; --paper-2:#E5E9DF; --ink:#1C231F; --ink-soft:#4C5750;
+  --line:#C9CDC0; --teal:#2F5D57; --teal-deep:#1F413C; --brass:#8A6A2F;
+  --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#161B18; --paper-2:#1E2521; --ink:#E4E8E1; --ink-soft:#A7B1AA;
+  --line:#35403A; --teal:#8FC0B7; --teal-deep:#A9D3CB; --brass:#D2B074; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#161B18; --paper-2:#1E2521; --ink:#E4E8E1; --ink-soft:#A7B1AA;
+  --line:#35403A; --teal:#8FC0B7; --teal-deep:#A9D3CB; --brass:#D2B074; color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;
+  padding-left:max(32px, env(safe-area-inset-left, 0px));
+  padding-right:max(32px, env(safe-area-inset-right, 0px))}
+a{color:var(--teal-deep);text-underline-offset:3px}
+a:hover{color:var(--brass)}
+a:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+h1,h2,h3{text-wrap:balance}
+footer{border-top:1px solid var(--line);padding-block:36px 64px;font-size:14px;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:720px){ .wrap{
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px))} }
+
+.top{padding-block:28px 0}
+.back{font-size:14px;text-decoration:none;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px}
+.back:hover{color:var(--brass);border-color:var(--brass)}
+.doc{max-width:680px;padding-block:56px 72px}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px}
+.doc h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 14px}
+.doc .sub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--teal-deep);margin:0 0 32px}
+.doc h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:48px 0 14px;
+  padding-top:28px;border-top:1px solid var(--line)}
+.doc h3{font-size:16px;font-weight:500;color:var(--teal-deep);margin:28px 0 8px}
+.doc p{margin:0 0 16px}
+.doc ul{margin:0 0 18px;padding-left:1.2em}
+.doc li{margin:0 0 6px}
+.doc li::marker{color:var(--teal)}
+.doc strong{font-weight:500}
+.note{background:var(--paper-2);border-left:3px solid var(--teal);padding:20px 22px;margin:24px 0;border-radius:0 4px 4px 0}
+.note > :last-child{margin-bottom:0}
+.note .label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.fine{font-size:14px;color:var(--ink-soft)}
+.table-scroll{overflow-x:auto;margin:8px 0 24px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;color:var(--teal-deep);font-size:14px}
+tbody th{font-weight:500}
+.grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 24px}
+.grades div{border:1px solid var(--line);border-radius:4px;padding:10px 8px;text-align:center;font-size:13px;color:var(--ink-soft)}
+.grades b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink)}
+.lens{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.lens h3{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);margin:0 0 2px}
+.lens .tag{color:var(--ink-soft);font-style:italic;font-family:var(--serif);font-size:17px;margin:0 0 14px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pc > *{min-width:0}
+.pc h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin:0 0 8px}
+@media (max-width:640px){ .pc{grid-template-columns:1fr;gap:4px} .grades{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a class="back" href="index.html">&larr; Mr Abhijeet Yadav, Consultant Ophthalmologist</a></nav>
+  <article class="doc">
+    <p class="kicker">Patient leaflet &middot; Neuro-ophthalmology</p>
+
+    <h1>Understanding idiopathic intracranial hypertension (IIH)</h1>
+    <p class="sub">Idiopathic: the exact cause isn't fully understood. Intracranial: inside the skull. Hypertension: high pressure.</p>
+    <p>IIH is a rise in pressure of the fluid surrounding the brain.</p>
+
+    <h2>What IIH does</h2>
+    <p>Raised pressure mainly affects the optic (vision) nerves, causing them to swell. This is called papilloedema. Rarely, severe swelling can cause permanent vision loss, which is why we monitor the nerves closely.</p>
+    <div class="note"><p><strong>Symptoms and pressure often don't match.</strong> Some patients have severe swelling with no headache; others have bad headaches with little swelling, or headaches that continue after the pressure has settled. Because of this, clinic monitoring, not symptoms, is what tells us whether the condition is under control.</p></div>
+
+    <h2>Who gets it, and why</h2>
+    <p>IIH more commonly affects women (about 10&ndash;15% of patients are male). Over 90% of patients are overweight or obese, and losing around 5&ndash;15% of body weight resolves the condition in most patients. Rapid or large weight gain is a common trigger. Occasionally it occurs at a healthy weight, and even then, some weight loss can still help.</p>
+    <p>Other contributing factors include anaemia, vitamin D deficiency, certain antibiotics, acne medication, steroids, obstructive sleep apnoea, and PCOS/PMOS (polycystic/polyendocrine metabolic ovarian syndrome). We'll check for these where relevant. It's also worth mentioning to your GP, gynaecologist, or endocrinologist.</p>
+
+    <h2>Tests</h2>
+    <p><strong>Brain scans</strong> rule out rarer, more serious causes of raised pressure. These are very uncommon, and most scans are normal. Usually only a few scans are needed, mainly early in diagnosis.</p>
+    <p><strong>Lumbar puncture:</strong> this samples fluid from the lower spine to check it's free of infection or inflammation. Most patients don't strictly need one if the condition follows its expected course. Opinion among specialists is divided on this; we're happy to discuss it and can revisit the decision later. If needed, it's normally a one-off test. It isn't used to treat IIH, since any pressure relief from it wears off quickly.</p>
+
+    <h2>Treatment</h2>
+    <p><strong>Weight loss</strong> is the most effective treatment for IIH and for its associated symptoms. It isn't easy, and lasting change takes time and support. We recommend seeing a dietitian even if you feel you don't need one; some weight-loss services require this as a first step. In Buckinghamshire, "Be Healthy Bucks" (self-referral) and "The Way Forward Bucks" (specialist referral) are useful NHS-linked services.</p>
+    <p>Weight-loss medications are effective but currently not routinely NHS-funded for IIH in most areas. If you choose to buy them privately, follow current safety guidance closely. How long they should be continued, and the risk of regaining weight after stopping, are still being worked out.</p>
+    <p>Weight-loss surgery is a less common option now, considered when other approaches haven't worked and vision is still at risk.</p>
+    <p><strong>Acetazolamide</strong> is the usual tablet for swelling that's rapid or severe enough to threaten vision. It's a temporary measure to protect vision while weight loss takes effect. Side effects (tingling in hands/feet, a metallic taste, especially with fizzy drinks, needing to urinate more, tiredness) are common but usually ease over a few weeks; we typically increase the dose gradually to help with this. Please talk to us before stopping or reducing it. Persevering often avoids the need for riskier treatments. Topiramate is a slightly less effective alternative that may suit some patients better; we can discuss this in clinic. Topiramate cannot be used without highly effective contraception by women of child-bearing age.</p>
+    <p><strong>Surgery (shunts or stents)</strong> is usually a last resort, used when swelling is too severe or fast for tablets to control. It's effective but again only temporary, and carries surgical risks (rarely, paralysis or death). It doesn't reliably help headache. Surgery is very rarely needed.</p>
+    <div class="note"><p>Very rarely, pressure rises extremely fast, often during rapid weight gain, with progression of symptoms day by day. <strong>This is an emergency and may need urgent surgery.</strong> Please contact us straight away if this happens and we can check if there is pressure building up on the nerves.</p></div>
+
+    <h2>Headache and other symptoms</h2>
+    <p>Beyond the first few months, headache and other symptoms are usually no longer linked to pressure, and you may have headaches even if the nerve swelling has fully settled. Headaches are managed as they would be for anyone. Your GP is the right first point of contact, and a headache diary is helpful. If standard treatments don't help, your GP may refer you to a headache or neurology service. Managing related conditions such as sleep apnoea or PCOS/PMOS can also help, and weight loss tends to improve these symptoms too, even when they aren't pressure related.</p>
+
+    <h2>Coming off treatment</h2>
+    <p>As weight loss progresses, we'll look to reduce and stop acetazolamide. Rebound symptoms are common at this stage. As with starting the drug, we'd encourage you to persevere with reducing rather than restarting it straight away. If symptoms haven't settled after a few weeks, let us know; we can review the optic nerves. If there's no sign of swelling returning, we'd usually advise against restarting. Please don't adjust acetazolamide with your GP or another specialist without letting us know first, except in an urgent, sight-threatening situation.</p>
+
+    <h2>Outcomes</h2>
+    <p>This can all sound like a lot, but most cases of IIH are not sight- or life-threatening. It used to be called "benign intracranial hypertension". That term is no longer used, since rarely it can affect vision permanently, but it reflects how this condition is treatable in most cases. It typically develops slowly over months, which gives us time to catch problems early, provided we can keep seeing you as planned, since pressure can build with no symptoms at all.</p>
+    <p><a href="https://www.iih.org.uk/" target="_blank" rel="noopener">IIH.org.uk</a> is a good further resource. If anything you read elsewhere conflicts with this leaflet, or if you spot an error here, please tell us. We're glad to discuss or correct it. This condition is treatable and, in most cases, curable, and we'll support you throughout.</p>
+    <p class="fine"><em>This leaflet is for general information only and does not replace a discussion with your doctor. It is not a substitute for professional medical advice, diagnosis, or treatment, and does not guarantee any particular outcome. Figures quoted are typical ranges from published studies and may not reflect your individual case. Please discuss your own circumstances, risks, and options with your doctor.</em></p>
+
+  </article>
+  <footer>Patient information from Mr Abhijeet Yadav, Consultant Ophthalmologist. <a href="index.html">Back to the main page</a>.</footer>
+</div>
+</body>
+</html>
