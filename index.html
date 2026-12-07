@@ -73,6 +73,17 @@ section.band{border-top:1px solid var(--line);padding-block:64px 88px}
 .leaflet-list .go{color:var(--teal);font-size:20px;transition:transform 160ms ease}
 .leaflet-list a:hover .name{color:var(--teal-deep)}
 .leaflet-list a:hover .go{transform:translateX(4px);color:var(--brass)}
+.col-head{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--teal-deep);margin:0 0 14px}
+.col-list a{grid-template-columns:1fr auto}
+.col-list .area{display:block;margin-bottom:4px}
+.leaflet-list .name{font-size:20px}
+.sub-head{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin:40px 0 6px}
+.vid-note{font-size:14px;color:var(--ink-soft);margin:0 0 18px}
+.video-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+.video-list video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:var(--paper-2);border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+.video-list .name{display:block;font-family:var(--serif);font-size:19px;line-height:1.25;margin-top:10px}
+.video-list .what{display:block;color:var(--ink-soft);font-size:15px;margin-top:2px}
+.video-list .len{white-space:nowrap;font-size:13px;color:var(--ink-soft);opacity:.85}
 @media (max-width:720px){
   header{padding-block:48px 40px;grid-template-columns:1fr;gap:28px}
   .portrait{width:150px;order:-1}
@@ -122,22 +133,60 @@ section.band{border-top:1px solid var(--line);padding-block:64px 88px}
   </section>
 
   <section class="band leaflets">
-    <h2>Patient leaflets</h2>
-    <p class="lede">Written by Mr Yadav for his patients, to read before or after an appointment.</p>
-    <ul class="leaflet-list">
-      <li><a href="iih.html">
-        <span class="area">Neuro-ophthalmology</span>
-        <span><span class="name">IIH leaflet</span><span class="what">Idiopathic intracranial hypertension: what it is, the tests, treatment, and coming off treatment.</span></span>
-        <span class="go" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="nhs-monofocal.html">
-        <span class="area">NHS cataract</span>
-        <span><span class="name">Choosing your focus with NHS cataract surgery</span><span class="what">Distance, near or monovision with a monofocal lens, and what to expect from the result.</span></span>
-        <span class="go" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="lens-options.html">
-        <span class="area">Private cataract</span>
-        <span><span class="name">Lens options with private cataract surgery</span><span class="what">Monofocal, EMV, enhanced monovision and Galaxy lenses compared, and how to choose.</span></span>
-        <span class="go" aria-hidden="true">&rarr;</span></a></li>
-    </ul>
+    <h2>Leaflets and videos</h2>
+    <div class="two">
+      <div class="col">
+        <h3 class="col-head">Neuro-ophthalmology</h3>
+        <ul class="leaflet-list col-list">
+          <li><a href="iih.html">
+            <span><span class="name">IIH leaflet</span><span class="what">Idiopathic intracranial hypertension: what it is, the tests, treatment, and coming off treatment.</span></span>
+            <span class="go" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="col-head">Cataract surgery</h3>
+        <ul class="leaflet-list col-list">
+          <li><a href="nhs-monofocal.html">
+            <span><span class="area">NHS cataract</span><span class="name">Choosing your focus with NHS cataract surgery</span><span class="what">Distance, near or monovision with a monofocal lens, and what to expect from the result.</span></span>
+            <span class="go" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="lens-options.html">
+            <span><span class="area">Private cataract</span><span class="name">Lens options with private cataract surgery</span><span class="what">Monofocal, EMV, enhanced monovision and Galaxy lenses compared, and how to choose.</span></span>
+            <span class="go" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+        <h4 class="sub-head">Videos</h4>
+        <p class="vid-note">A four-part series. The videos are silent, with on-screen text.</p>
+        <ul class="video-list">
+          <li class="video">
+            <video controls playsinline preload="none" poster="videos/cataract-part-1-the-basics.jpg" aria-label="Part 1: The basics">
+              <source src="videos/cataract-part-1-the-basics.mp4" type="video/mp4">
+              <a href="videos/cataract-part-1-the-basics.mp4">Download Part 1: The basics</a>
+            </video>
+            <span class="name">Part 1: The basics</span><span class="what">Five things to know before you decide, for NHS or private surgery. <span class="len">2:50</span></span>
+          </li>
+          <li class="video">
+            <video controls playsinline preload="none" poster="videos/cataract-part-2-choosing-your-focus.jpg" aria-label="Part 2: Choosing your focus">
+              <source src="videos/cataract-part-2-choosing-your-focus.mp4" type="video/mp4">
+              <a href="videos/cataract-part-2-choosing-your-focus.mp4">Download Part 2: Choosing your focus</a>
+            </video>
+            <span class="name">Part 2: Choosing your focus</span><span class="what">Distance, near or monovision with a standard NHS monofocal lens. <span class="len">5:19</span></span>
+          </li>
+          <li class="video">
+            <video controls playsinline preload="none" poster="videos/cataract-part-3-lens-options.jpg" aria-label="Part 3: Lens options with private surgery">
+              <source src="videos/cataract-part-3-lens-options.mp4" type="video/mp4">
+              <a href="videos/cataract-part-3-lens-options.mp4">Download Part 3: Lens options with private surgery</a>
+            </video>
+            <span class="name">Part 3: Lens options with private surgery</span><span class="what">Monofocal, EMV, Enhanced Monovision and Galaxy lenses explained. <span class="len">6:23</span></span>
+          </li>
+          <li class="video">
+            <video controls playsinline preload="none" poster="videos/cataract-part-4-day-of-surgery.jpg" aria-label="Part 4: The day of surgery">
+              <source src="videos/cataract-part-4-day-of-surgery.mp4" type="video/mp4">
+              <a href="videos/cataract-part-4-day-of-surgery.mp4">Download Part 4: The day of surgery</a>
+            </video>
+            <span class="name">Part 4: The day of surgery</span><span class="what">What to bring, what you might feel, and your vision afterwards. <span class="len">4:01</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="band fees">
